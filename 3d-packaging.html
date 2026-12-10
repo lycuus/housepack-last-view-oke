@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Referensi 3D Packaging - HousePack.Id</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="packaging-3d.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/images/LOGO.jpeg" type="image/jpeg">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="viewer-page">
+
+    <!-- Navbar Murni Navigasi -->
+    <header class="header viewer-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="/images/LOGO.jpeg" alt="HousePack Logo" class="logo-image">
+                    <div class="logo-wrapper">
+                        <span class="logo-text">HousePack.Id</span>
+                        <small class="logo-subtext">by PT. BURNAMA KARYA SEJAHTERA</small>
+                    </div>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html#home" class="nav-link">Beranda</a></li>
+                    <li class="nav-item"><a href="index.html#about" class="nav-link">Tentang</a></li>
+                    <li class="nav-item"><a href="index.html#products" class="nav-link">Produk</a></li>
+                    <li class="nav-item"><a href="3d-packaging.html" class="nav-link active">Studio 3D</a></li>
+                    <li class="nav-item"><a href="index.html#contact" class="nav-link">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main 3D Studio Layout -->
+    <main class="studio-wrapper">
+        <section class="studio-intro" aria-label="Tentang studio">
+            <div class="studio-intro-copy">
+                <span class="studio-eyebrow"><i class="fas fa-cube"></i> HousePack Studio / 3D Preview</span>
+                <h1 class="studio-title">Rancang box, lihat hasilnya langsung.</h1>
+                <p class="studio-subtitle">Pilih model, atur ukuran dan bahan, lalu cek estimasi sheet sebelum kirim order.</p>
+            </div>
+            <div class="studio-intro-aside" aria-hidden="true">
+                <div class="intro-stat"><strong>8</strong><span>model struktur</span></div>
+                <div class="intro-stat"><strong>3D</strong><span>preview real-time</span></div>
+                <div class="intro-stat"><strong>cm</strong><span>satuan ukuran</span></div>
+            </div>
+        </section>
+
+        <div class="studio-layout">
+            <!-- KIRI: Daftar Model Box -->
+            <aside class="model-rail" aria-label="Pilih model box">
+                <div class="rail-head">
+                    <span class="step-chip">01</span>
+                    <div>
+                        <h2>Model Box</h2>
+                        <p>Pilih struktur kemasan</p>
+                    </div>
+                </div>
+                <div id="modelGrid" class="model-grid">
+                    <!-- Diisi otomatis oleh packaging-3d.js -->
+                </div>
+                <div class="rail-note">
+                    <i class="fas fa-circle-info"></i>
+                    <p>Ukuran sheet di panel kanan adalah estimasi. Tim kami akan konfirmasi sebelum produksi.</p>
+                </div>
+            </aside>
+
+            <!-- TENGAH: Viewport 3D -->
+            <section class="viewport-pane" aria-label="Viewport 3D Packaging">
+                <div class="stage-head">
+                    <div class="stage-heading">
+                        <span class="stage-kicker">Preview 3D</span>
+                        <h2 id="activeModelTitle" class="active-model-title">Mailer Box</h2>
+                        <p id="activeModelDesc" class="active-model-desc">
+                            Kardus pengiriman e-commerce dengan dinding depan ganda dan penutup telinga pengunci.
+                        </p>
+                    </div>
+                    <div class="stage-toolbar">
+                        <div class="toolbar-row">
+                            <div class="view-toggle" role="group" aria-label="Mode tampilan preview">
+                                <button type="button" class="view-option active" data-view="both" aria-pressed="true">
+                                    <i class="fas fa-table-cells-large"></i> 2D + 3D
+                                </button>
+                                <button type="button" class="view-option" data-view="2d" aria-pressed="false">
+                                    <i class="fas fa-border-none"></i> Pola 2D
+                                </button>
+                                <button type="button" class="view-option" data-view="3d" aria-pressed="false">
+                                    <i class="fas fa-cube"></i> 3D
+                                </button>
+                            </div>
+                            <select id="sceneThemeSelect" class="theme-select" aria-label="Tema latar 3D">
+                                <option value="terang" selected>Terang</option>
+                                <option value="hangat">Hangat</option>
+                                <option value="gelap">Gelap</option>
+                            </select>
+                        </div>
+                        <div class="cam-presets" role="group" aria-label="Sudut kamera 3D">
+                            <button type="button" class="cam-preset-btn active" data-cam="isometric">Isometrik</button>
+                            <button type="button" class="cam-preset-btn" data-cam="front">Depan</button>
+                            <button type="button" class="cam-preset-btn" data-cam="top">Atas</button>
+                            <button type="button" class="cam-preset-btn" data-cam="side">Samping</button>
+                        </div>
+                        <div class="viewport-actions">
+                            <button type="button" id="toggleWireBtn" class="pill-btn" title="Tampilkan garis lipatan">
+                                <i class="fas fa-border-all"></i> Garis Lipat
+                            </button>
+                            <button type="button" id="toggleLabelsBtn" class="pill-btn" title="Tampilkan label bagian dalam">
+                                <i class="fas fa-tags"></i> Label Dalam
+                            </button>
+                            <button type="button" id="autoFoldBtn" class="pill-btn primary">
+                                <i class="fas fa-rotate"></i> <span>Putar Lipat</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-split">
+                    <div id="dielinePreview" class="dieline-preview" aria-label="Preview desain 2D">
+                        <div class="dieline-preview-head">
+                            <span><i class="fas fa-table-cells-large"></i> Pola Dieline 2D</span>
+                            <div class="dieline-head-actions">
+                                <button type="button" class="dieline-layer-btn active" data-layer="dims">Ukuran</button>
+                                <button type="button" class="dieline-layer-btn active" data-layer="crease">Lipatan</button>
+                                <button type="button" class="dieline-layer-btn active" data-layer="safe">Area Aman</button>
+                                <button type="button" id="downloadDielineBtn" class="btn-download-dieline">
+                                    <i class="fas fa-download"></i> Unduh Pola 2D
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="dielineCanvas" width="1200" height="900"></canvas>
+                        <p class="dieline-disclaimer">Merah: garis potong · Biru putus-putus: garis lipat · Hijau: area aman cetak.</p>
+                    </div>
+
+                    <!-- Container Three.js Canvas + Floating Zoom Controls ala Kotakio -->
+                    <div id="canvas3dContainer" class="canvas-container" data-theme="terang">
+                        <div id="loaderOverlay" class="loader-overlay">
+                            <div class="spinner"></div>
+                            <p>Memuat engine 3D Three.js...</p>
+                        </div>
+                        <div class="canvas-zoom-rail" aria-label="Kontrol zoom kamera 3D">
+                            <button type="button" id="zoomInBtn" class="zoom-tool-btn" title="Perbesar (Zoom In)" aria-label="Perbesar">
+                                <i class="fas fa-magnifying-glass-plus"></i>
+                            </button>
+                            <button type="button" id="zoomOutBtn" class="zoom-tool-btn" title="Perkecil (Zoom Out)" aria-label="Perkecil">
+                                <i class="fas fa-magnifying-glass-minus"></i>
+                            </button>
+                            <button type="button" id="resetCamBtn" class="zoom-tool-btn" title="Reset sudut kamera" aria-label="Reset kamera">
+                                <i class="fas fa-rotate-left"></i>
+                            </button>
+                        </div>
+                        <span class="canvas-hint"><i class="fas fa-arrows-up-down-left-right"></i> Geser untuk putar · cubit / tombol untuk zoom</span>
+                    </div>
+                </div>
+
+                <!-- Slider Jaring-jaring -> Jadi + Meta -->
+                <div class="stage-control-bar">
+                    <div class="fold-slider-bar">
+                        <span class="fold-label">Jaring-jaring</span>
+                        <input
+                            type="range"
+                            id="foldSlider"
+                            min="0"
+                            max="100"
+                            value="72"
+                            aria-label="Persentase lipatan kardus"
+                        >
+                        <span class="fold-label">Jadi</span>
+                        <span id="foldPercentBadge" class="fold-percent">72%</span>
+                    </div>
+                    <div class="stage-meta">
+                        <span id="activeModelTag" class="meta-tag">Corrugated</span>
+                        <span id="activeMaterialTag" class="meta-tag mat">Karton Box</span>
+                        <span id="activeDimensionsTag" class="meta-tag dims">25 × 20 × 8 cm</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KANAN: Pilihan Ukuran/Bahan -->
+            <aside class="settings-pane" aria-label="Panel Pilihan Ukuran dan Bahan">
+                <div class="panel-head">
+                    <span class="step-chip">02</span>
+                    <div>
+                        <h2>Ukuran &amp; Bahan</h2>
+                        <p>Sesuaikan spesifikasi</p>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-head-row">
+                        <span class="control-heading">Ukuran Box (cm)</span>
+                        <div class="size-presets" role="group" aria-label="Preset ukuran cepat">
+                            <button type="button" class="size-preset-btn" data-scale="0.75">Kecil</button>
+                            <button type="button" class="size-preset-btn active" data-scale="1">Standar</button>
+                            <button type="button" class="size-preset-btn" data-scale="1.3">Besar</button>
+                        </div>
+                    </div>
+                    <div class="dim-inputs">
+                        <label class="dim-field">
+                            <span>Panjang</span>
+                            <input type="number" id="inputLength" min="3" max="80" step="1" value="40">
+                        </label>
+                        <label class="dim-field">
+                            <span>Lebar</span>
+                            <input type="number" id="inputWidth" min="3" max="80" step="1" value="32">
+                        </label>
+                        <label class="dim-field">
+                            <span>Tinggi</span>
+                            <input type="number" id="inputHeight" min="3" max="50" step="1" value="27">
+                        </label>
+                    </div>
+                    <small class="hint-text">Pilih cepat Kecil / Standar / Besar atau ketik ukuran custom.</small>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-heading">Material Utama</span>
+                    <div class="material-cards" id="materialSwatches">
+                        <button type="button" class="material-option active" data-mat="karton">
+                            <span class="mat-swatch" style="background:#c49a6c;"></span>
+                            <div class="mat-info">
+                                <strong>Karton Coklat</strong>
+                                <small>Kraft / Corrugated</small>
+                            </div>
+                            <span class="mat-status">Cocok</span>
+                        </button>
+
+                        <button type="button" class="material-option" data-mat="ivory">
+                            <span class="mat-swatch" style="background:#f8f8f6;"></span>
+                            <div class="mat-info">
+                                <strong>Ivory</strong>
+                                <small>Putih Halus 200-300 gsm</small>
+                            </div>
+                            <span class="mat-status">Cocok</span>
+                        </button>
+
+                        <button type="button" class="material-option" data-mat="hardbox">
+                            <span class="mat-swatch" style="background:#ffffff; border-width:2px;"></span>
+                            <div class="mat-info">
+                                <strong>Hardbox Putih</strong>
+                                <small>Rigid Tebal (Piala / Gift)</small>
+                            </div>
+                            <span class="mat-status">Cocok</span>
+                        </button>
+
+                        <button type="button" class="material-option" data-mat="paper_kraft">
+                            <span class="mat-swatch" style="background:#d4b08c;"></span>
+                            <div class="mat-info">
+                                <strong>Paper Kraft</strong>
+                                <small>Kertas Kraft (Coklat / Putih)</small>
+                            </div>
+                            <span class="mat-status">Cocok</span>
+                        </button>
+                    </div>
+                    <p id="materialFitHint" class="material-fit-hint"></p>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-heading">Tampilan Contoh Desain</span>
+                    <div class="design-toggle" role="group" aria-label="Pilih desain contoh">
+                        <button type="button" class="design-option active" data-design="housepack" aria-pressed="true">
+                            <img src="images/housepack-logo.jpg" alt="Logo HousePack.Id" class="design-swatch-logo">
+                            <span>
+                                <strong>HousePack.Id</strong>
+                                <small>Elegan hijau</small>
+                            </span>
+                        </button>
+                        <button type="button" class="design-option" data-design="none" aria-pressed="false">
+                            <span class="design-swatch plain"></span>
+                            <span>
+                                <strong>Tanpa Desain</strong>
+                                <small>Material polos</small>
+                            </span>
+                        </button>
+                    </div>
+                    <p id="designHint" class="design-hint">Contoh desain HousePack.Id tampil di sisi luar box (2D &amp; 3D).</p>
+                </div>
+
+                <div class="control-group spec-summary">
+                    <div class="spec-row">
+                        <span>Estimasi Sheet (P × L)</span>
+                        <strong id="flatAreaValue">-</strong>
+                    </div>
+                    <p id="sheetNote" class="sheet-note"></p>
+                    <div class="spec-row">
+                        <span>Spesifikasi Material</span>
+                        <strong id="recommendedFlute">-</strong>
+                    </div>
+                </div>
+
+                <button type="button" class="panel-order-btn" data-open-order>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>
+                        <strong>Order Box Ini</strong>
+                        <small>Kirim spek + hasil 3D</small>
+                    </span>
+                </button>
+                <button type="button" id="shareConfigBtn" class="panel-share-btn">
+                    <i class="fas fa-link"></i>
+                    <span>Salin Link Desain (Buka di Laptop / Bagikan)</span>
+                </button>
+                <p class="settings-note">Butuh ukuran khusus? Tulis di catatan order, tim kami bantu hitung.</p>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Modal Ringkasan Order + Preview Hasil 3D untuk WhatsApp -->
+    <div id="orderModal" class="order-modal" aria-hidden="true">
+        <div class="order-modal-backdrop" id="orderModalBackdrop"></div>
+        <div class="order-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+            <button type="button" class="order-modal-close" id="closeOrderModalBtn" aria-label="Tutup">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="order-modal-header">
+                <span class="order-badge"><i class="fas fa-cube"></i> Ringkasan Referensi 3D</span>
+                <h2 id="orderModalTitle">Siap Order ke WhatsApp HousePack.Id</h2>
+                <p>Simpan gambar hasil 3D di bawah lalu kirim bersama detail spesifikasi ke WhatsApp kami.</p>
+            </div>
+
+            <div class="order-modal-body">
+                <div class="order-snapshot-wrap">
+                    <img id="orderSnapshotImg" alt="Preview hasil 3D box">
+                    <a id="downloadSnapshotBtn" href="#" download="housepack-3d-referensi.png" class="btn-download-3d">
+                        <i class="fas fa-download"></i> Simpan Gambar 3D (.PNG)
+                    </a>
+                </div>
+
+                <div class="order-spec-wrap">
+                    <div class="order-spec-list">
+                        <div class="order-spec-item">
+                            <span>Model Box</span>
+                            <strong id="orderModelVal">-</strong>
+                        </div>
+                        <div class="order-spec-item">
+                            <span>Material</span>
+                            <strong id="orderMaterialVal">-</strong>
+                        </div>
+                        <div class="order-spec-item">
+                            <span>Desain</span>
+                            <strong id="orderDesignVal">-</strong>
+                        </div>
+                        <div class="order-spec-item">
+                            <span>Ukuran (P × L × T)</span>
+                            <strong id="orderSizeVal">-</strong>
+                        </div>
+                        <div class="order-spec-item">
+                            <span>Panjang × Lebar Sheet</span>
+                            <strong id="orderFlatVal">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="order-extra-fields">
+                        <label>
+                            <span>Perkiraan Jumlah (pcs)</span>
+                            <input type="number" id="orderQtyInput" min="10" step="10" value="300">
+                        </label>
+                        <label>
+                            <span>Catatan Tambahan (Opsional)</span>
+                            <input type="text" id="orderNoteInput" placeholder="Contoh: butuh sekat dalam / finishing doff">
+                        </label>
+                    </div>
+
+                    <a id="sendWaOrderBtn" href="#" target="_blank" rel="noopener" class="btn-send-wa-order">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Kirim Order ke WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Floating Green Glass Dock -->
+    <nav class="mobile-glass-dock" aria-label="Navigasi Mobile">
+        <a href="index.html#home" class="mobile-dock-item" aria-label="Beranda">
+            <i class="fas fa-house"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="index.html#products" class="mobile-dock-item" aria-label="Produk">
+            <i class="fas fa-box-open"></i>
+            <span>Produk</span>
+        </a>
+        <a href="3d-packaging.html" class="mobile-dock-item active" aria-label="Studio 3D">
+            <i class="fas fa-cube"></i>
+            <span>Studio 3D</span>
+        </a>
+        <a href="index.html#contact" class="mobile-dock-item" aria-label="Kontak">
+            <i class="fa fa-address-book"></i>
+            <span>Kontak</span>
+        </a>
+    </nav>
+
+    <script>
+        if (window.location.protocol === 'file:') {
+            const loader = document.getElementById('loaderOverlay');
+            if (loader) {
+                loader.innerHTML = '<p><strong>Buka lewat Live Server / Live Preview</strong><br>Browser memblokir modul 3D jika dibuka langsung via <code>file://</code>. Gunakan VS Code Live Preview atau server lokal.</p>';
+            }
+        }
+    </script>
+    <script type="module" src="packaging-3d.js"></script>
+</body>
+</html>

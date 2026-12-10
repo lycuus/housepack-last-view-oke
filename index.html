@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Housepack Indonesia">
+
+    <meta property="og:description" content="Solusi Packaging Rapih untuk segala kebutuhan Anda.">
+
+    <meta property="og:image" content="https://housepack.id/images/banner.jpg">
+
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta property="og:url" content="https://housepack-web.vercel.app/">
+    <title>Kardoos - Website Minimalis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/images/LOGO.jpeg" type="image/x-icon">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<!-- Header & Navigation (Floating Curved Green Glass) -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                <img src="/images/LOGO.jpeg" alt="Kardoos Logo" class="logo-image">
+                <div class="logo-wrapper">
+                    <span class="logo-text">HousePack.Id</span>
+                    <small class="logo-subtext">by PT. BURNAMA KARYA SEJAHTERA</small>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active">Beranda</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">Tentang</a></li>
+                <li class="nav-item"><a href="#materials" class="nav-link">Bahan</a></li>
+                <li class="nav-item"><a href="#products" class="nav-link">Produk</a></li>
+                <li class="nav-item"><a href="#preview-3d" class="nav-link">Preview 3D</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-slider">
+        <!-- Slides Container -->
+        <div class="slides-container">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="slide-overlay"></div>
+                <div class="slide-image-container">
+                    <img src="/images/hero-header-1.png" 
+                         alt="BURNAMA KARYA SEJAHTERA - Solusi Packaging Rapih" 
+                         class="slide-image">
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-overlay"></div>
+                <div class="slide-image-container">
+                    <img src="/images/hero-header-2.png" 
+                         alt="Rayakan Momen Lebaran - Diskon Hingga 50%" 
+                         class="slide-image">
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="slide-overlay"></div>
+                <div class="slide-image-container">
+                    <img src="/images/hero-header-3.png" 
+                         alt="Selamat Tahun Baru - BURNAMA KARYA SEJAHTERA" 
+                         class="slide-image">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Arrows -->
+        <button class="slider-arrow prev" aria-label="Previous slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-arrow next" aria-label="Next slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Dots Navigation -->
+        <div class="slider-dots">
+            <button class="slider-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button class="slider-dot" data-slide="1" aria-label="Go to slide 2"></button>
+            <button class="slider-dot" data-slide="2" aria-label="Go to slide 3"></button>
+        </div>
+    </div>
+</section>
+
+
+<!-- Brand Trust Section -->
+<section class="brand-trust-section" id="about">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Telah dipercaya <span class="highlight">oleh</span> berbagai brand</h2>
+            <p class="section-subtitle">Perusahaan & UMKM</p>
+        </div>
+        
+        <!-- Brand Logo Slider: 2 baris, 6 logo per baris -->
+        <div class="brand-slider-container brand-marquee-wrap">
+            <div class="brand-marquee">
+                <div class="brand-slider-track brand-row-top">
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-01-newzero.png" alt="Newzero" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-02-lawson.png" alt="Lawson" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-03-sabao-footwear.png" alt="Sabao Footwear" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-04-best-quality-shoes.png" alt="Best Quality Shoes" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-05-alrnaz-fried-chicken.png" alt="Alrnaz Fried Chicken" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-06-wander-natural-deodorant.png" alt="Wander Natural Deodorant" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-marquee">
+                <div class="brand-slider-track brand-row-bottom">
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-07-restvo.png" alt="Restvo" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-08-abbq.png" alt="ABBQ" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-09-dakate-step-forward.png" alt="Dakate Step Forward" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-10-handeru-opp-tape.png" alt="Handeru OPP Packaging Tape" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-11-artabak-manis-telur.png" alt="Artabak MCS Manis &amp; Telur" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-logo">
+                        <div class="logo-wrapper">
+                            <div class="logo-img-container">
+                                <img src="images/brand-hasil-cetak/brand-r2-12-sevenpoint.png" alt="Sevenpoint" class="logo-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Panduan Material & Informasi Layanan Packaging (Referensi Industri Kemasan) -->
+<section class="materials-guide-section" id="materials">
+    <div class="container">
+        <div class="section-header">
+            <span class="preview-eyebrow"><i class="fas fa-layer-group"></i> Panduan Bahan & Spesifikasi</span>
+            <h2 class="section-title">Pilih Material Kemasan Sesuai Kebutuhan Produk</h2>
+            <p class="section-subtitle">Setiap jenis box memiliki karakter bahan yang berbeda. HousePack.Id menyediakan 3 material utama agar kemasan kuat, higienis, dan tepat guna.</p>
+        </div>
+
+        <div class="materials-grid">
+            <article class="material-card">
+                <div class="material-card-top">
+                    <span class="material-swatch-pill karton"></span>
+                    <span class="material-badge">Pengiriman & Logistik</span>
+                </div>
+                <h3>Karton Box (Corrugated / Kraft)</h3>
+                <p>Lapisan kertas kraft bergelombang (Single Wall E-Flute / B-Flute hingga Double Wall) yang tahan benturan dan beban tekan saat pengiriman ekspedisi.</p>
+                <ul class="material-fit-list">
+                    <li><i class="fas fa-check"></i> Cocok untuk: <strong>Mailer Box, Box Sepatu, Shipping Box</strong></li>
+                    <li><i class="fas fa-check"></i> Pilihan warna: Coklat Kraft natural & White Kraft</li>
+                    <li><i class="fas fa-check"></i> Ramah lingkungan & mudah didaur ulang</li>
+                </ul>
+            </article>
+
+            <article class="material-card">
+                <div class="material-card-top">
+                    <span class="material-swatch-pill ivory"></span>
+                    <span class="material-badge">Makanan & Retail</span>
+                </div>
+                <h3>Karton Ivory (Putih Bersih)</h3>
+                <p>Kertas tebal 200–300 gsm berwarna putih halus dengan tampilan bersih dan rapi, aman untuk kemasan makanan maupun produk retail.</p>
+                <ul class="material-fit-list">
+                    <li><i class="fas fa-check"></i> Cocok untuk: <strong>Box Nasi, Parfum, Paper Box</strong></li>
+                    <li><i class="fas fa-check"></i> Permukaan halus higienis & food-grade compatible</li>
+                    <li><i class="fas fa-check"></i> Ringan, presisi, dan mudah dilipat cepat</li>
+                </ul>
+            </article>
+
+            <article class="material-card">
+                <div class="material-card-top">
+                    <span class="material-swatch-pill hardbox"></span>
+                    <span class="material-badge">Piala & Penghargaan</span>
+                </div>
+                <h3>Hardbox (Rigid Board Putih)</h3>
+                <p>Konstruksi papan keras tebal (greyboard 1.5–2.5 mm lapis putih mewah) yang kaku dan tidak mudah penyok untuk barang bernilai tinggi.</p>
+                <ul class="material-fit-list">
+                    <li><i class="fas fa-check"></i> Cocok untuk: <strong>Kotak Piala, Penghargaan, Hampers, Gift Box</strong></li>
+                    <li><i class="fas fa-check"></i> Model utama: Kotak Tutup-Dasar & Sleeve + Tray</li>
+                    <li><i class="fas fa-check"></i> Kesan kokoh, rapi, dan eksklusif</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="service-pillars">
+            <div class="pillar-item">
+                <i class="fas fa-ruler-combined"></i>
+                <div>
+                    <strong>Custom Ukuran P × L × T</strong>
+                    <span>Ukuran dibuat pas sesuai dimensi produk Anda.</span>
+                </div>
+            </div>
+            <div class="pillar-item">
+                <i class="fas fa-cubes"></i>
+                <div>
+                    <strong>Referensi 3D Sebelum Produksi</strong>
+                    <span>Cek bentuk lipatan & proporsi box lewat Studio 3D.</span>
+                </div>
+            </div>
+            <div class="pillar-item">
+                <i class="fas fa-comments"></i>
+                <div>
+                    <strong>Konsultasi Bahan Gratis</strong>
+                    <span>Dibantu pilih flute, gramatur, atau rigid board paling efisien.</span>
+                </div>
+            </div>
+            <div class="pillar-item">
+                <i class="fas fa-truck-fast"></i>
+                <div>
+                    <strong>Produksi & Pengiriman Jelas</strong>
+                    <span>Mendukung UMKM hingga kebutuhan B2B rutin.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section" id="products">
+    <div class="container">
+        <div class="section-header">
+            <h2>MASTERBOX</h2>
+            <p>Temukan berbagai produk kardus berkualitas tinggi untuk kebutuhan pengemasan dan distribusi Anda. Setiap produk dirancang dengan ketahanan dan fungsionalitas terbaik.</p>
+        </div>
+        
+        <div class="products-container" id="products-container">
+            <!-- Product cards will be generated by JavaScript -->
+        </div>
+        
+        <div class="section-cta">
+            <a href="#contact" class="btn-cta">
+                Konsultasi Kebutuhan Kardus Anda
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 3D Packaging Preview Section (Preview di Landing Page -> Full Studio di Page Selanjutnya) -->
+<section class="preview-3d-section" id="preview-3d">
+    <div class="container">
+        <div class="section-header">
+            <span class="preview-eyebrow"><i class="fas fa-cube"></i> Interaktif 3D Packaging</span>
+            <h2>Preview Simulasi Lipat Kardus 3D</h2>
+            <p>Putar kemasan 360° dan lihat transisi dari jaring-jaring datar hingga menjadi box utuh langsung di sini sebelum masuk ke Studio 3D lengkap.</p>
+        </div>
+
+        <div class="preview-3d-card">
+            <div class="preview-canvas-col">
+                <div class="preview-canvas-top">
+                    <span class="preview-hint-pill"><i class="fas fa-hand-pointer"></i> Seret untuk putar 3D</span>
+                    <span id="landingMaterialBadge" class="preview-mat-pill">Karton Box · Kraft / Corrugated</span>
+                    <button type="button" id="landingAutoFoldBtn" class="preview-auto-btn playing">
+                        <i class="fas fa-rotate"></i> Lipat Otomatis
+                    </button>
+                </div>
+
+                <div id="landing3dCanvas" class="landing-3d-canvas">
+                    <div id="landing3dLoader" class="landing-3d-loader">
+                        <span>Memuat Preview 3D...</span>
+                    </div>
+                    <div class="landing-zoom-rail" aria-label="Kontrol zoom preview 3D">
+                        <button type="button" id="landingZoomInBtn" class="landing-zoom-btn" aria-label="Perbesar">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button type="button" id="landingZoomOutBtn" class="landing-zoom-btn" aria-label="Perkecil">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button type="button" id="landingResetCamBtn" class="landing-zoom-btn" aria-label="Reset kamera">
+                            <i class="fas fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-fold-bar">
+                    <span>Jaring-jaring</span>
+                    <input type="range" id="landingFoldSlider" min="0" max="100" value="72" aria-label="Slider lipatan preview 3D">
+                    <span>Jadi</span>
+                    <strong id="landingFoldPercent">72%</strong>
+                </div>
+            </div>
+
+            <div class="preview-info-col">
+                <div class="preview-chip-group">
+                    <span class="preview-chip-label">Pilih Preview Model &amp; Material:</span>
+                    <div class="preview-model-chips">
+                        <button type="button" class="preview-model-chip active" data-model="rsc-box">Master Box (Kraft)</button>
+                        <button type="button" class="preview-model-chip" data-model="dus-nasi">Kotak Nasi (Ivory)</button>
+                        <button type="button" class="preview-model-chip" data-model="square-gift-box">Hardbox Penghargaan</button>
+                    </div>
+                </div>
+
+                <div class="preview-chip-group">
+                    <span class="preview-chip-label">Tampilan Kemasan:</span>
+                    <div class="preview-model-chips">
+                        <button type="button" class="preview-design-chip active" data-design="housepack">Desain HousePack.Id</button>
+                        <button type="button" class="preview-design-chip" data-design="none">Material Polos</button>
+                    </div>
+                </div>
+
+                <h3 class="preview-info-title">Cek Struktur & Ukuran Box Sebelum Order</h3>
+                <p class="preview-info-desc">
+                    Ini adalah pratinjau cepat untuk melihat bentuk lipatan kemasan HousePack.Id. Buka halaman <strong>Studio 3D</strong> untuk memilih 8 model lengkap, mengatur ukuran P × L × T, dan mengirim hasil 3D ke WhatsApp.
+                </p>
+
+                <ul class="preview-feature-list">
+                    <li><i class="fas fa-check-circle"></i> 8 template struktur kemasan siap pakai</li>
+                    <li><i class="fas fa-check-circle"></i> Atur ukuran kustom (P × L × T) secara real-time</li>
+                    <li><i class="fas fa-check-circle"></i> Material otomatis sesuai box (Karton, Ivory, Hardbox Putih)</li>
+                    <li><i class="fas fa-check-circle"></i> Kirim spesifikasi + gambar hasil 3D langsung ke WhatsApp</li>
+                </ul>
+
+                <div class="preview-cta-group">
+                    <a href="3d-packaging.html" class="btn-open-studio">
+                        <span>Buka Studio 3D Lengkap</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Modal -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body" id="modal-body">
+            <!-- Modal content will be loaded here -->
+        </div>
+    </div>
+</div>
+
+
+
+
+    <!-- Footer Section -->
+    <footer class="footer-section" id="contact">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- Logo and Company Info -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <h1 class="logo-text">HOUSEPACK.ID</h1>
+                        <span class="logo-tagline">Solusi Packaging Terpercaya</span>
+                    </div>
+                    <p class="company-description">
+                       Dibawah naungan PT. BURNAMA KARYA SEJAHTERA kami hadir sebagai produsen packaging dengan kualitas terbaik dan harga bersaing
+                    </p>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-location-dot"></i>
+                            <span>Jl. Sejahtera, Kp. Pangodokan, Kuta Baru, Pasar Kemis, Tangerang, Banten 15660</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+6285196969679">+62 851-9696-9679</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:ptburnamakaryasejahtera@gmail.com">ptburnamakaryasejahtera@gmail.com</a>
+                        </li>
+                    </ul>
+                    <div class="footer-social">
+                        <a href="https://wa.me/6285196969679?text=Halo%20PT.%20BURNAMA%20KARYA%20SEJAHTERA%2C%20saya%20ingin%20konsultasi%20tentang%20box%20kardus." class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/housepack.id/" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Peta Lokasi -->
+                <div class="footer-map-col">
+                    <h3 class="footer-col-title">Lokasi Kami</h3>
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps?q=PT.%20BURNAMA%20KARYA%20SEJAHTERA%2C%20Jl.%20Sejahtera%2C%20Kp.%20Pangodokan%2C%20Kuta%20Baru%2C%20Pasar%20Kemis%2C%20Tangerang%2C%20Banten%2015660&output=embed"
+                            title="Lokasi PT. BURNAMA KARYA SEJAHTERA"
+                           
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2026 PT. BURNAMA KARYA SEJAHTERA. All Rights Reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Order / Konsultasi WhatsApp di Pojok Kanan Bawah -->
+    <a href="https://wa.me/6285196969679?text=Halo%20PT.%20BURNAMA%20KARYA%20SEJAHTERA%2C%20saya%20ingin%20konsultasi%20dan%20order%20packaging%20custom." target="_blank" rel="noopener" class="floating-wa-corner" aria-label="Order via WhatsApp">
+        <span class="floating-wa-icon"><i class="fa-brands fa-whatsapp"></i></span>
+        <span class="floating-wa-copy">
+            <strong>Order via WA</strong>
+            <small>Konsultasi Gratis</small>
+        </span>
+    </a>
+
+    <!-- Mobile Floating Green Glass Dock -->
+    <nav class="mobile-glass-dock" aria-label="Navigasi Mobile">
+        <a href="#home" class="mobile-dock-item active" aria-label="Beranda">
+            <i class="fas fa-house"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="#materials" class="mobile-dock-item" aria-label="Bahan">
+            <i class="fas fa-layer-group"></i>
+            <span>Bahan</span>
+        </a>
+        <a href="#products" class="mobile-dock-item" aria-label="Produk">
+            <i class="fas fa-box-open"></i>
+            <span>Produk</span>
+        </a>
+        <a href="#preview-3d" class="mobile-dock-item" aria-label="3D Box">
+            <i class="fas fa-cube"></i>
+            <span>3D Box</span>
+        </a>
+    </nav>
+
+    <script>
+        if (window.location.protocol === 'file:') {
+            const l = document.getElementById('landing3dLoader');
+            if (l) l.innerHTML = '<span>Buka lewat VS Code Live Preview / server lokal agar Preview 3D berjalan.</span>';
+        }
+    </script>
+    <script src="script.js"></script>
+    <script type="module" src="preview-3d.js"></script>
+</body>
+</html>
